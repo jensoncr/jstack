@@ -28,7 +28,7 @@ The design isn't sacred once code starts. If the same workaround keeps coming ba
 /arena take my prompt to the arena verbatim. i want to compare their proposals with yours.
 ```
 
-[`/arena`](../../skills/arena/SKILL.md) is the general tool underneath. N subagents attempt the same design or code brief in parallel, each writing to its own worktree or directory. Read-only judges on the `judge` tier each score every candidate against a rubric, without seeing which model wrote which. By default two judges run, from two providers other than the parent's. Where your harness can reach only one other provider, one judge runs. On a single provider, one judge runs in a fresh context. Judges who pick different bases get one more round with each other's reasoning. When no judge can run, the coordinator skips them and picks the base itself. The coordinator reads each candidate end to end, picks a base, grafts in the best ideas from the losers, has the judges check the grafted result, and verifies it.
+[`/arena`](../../skills/arena/SKILL.md) is the general tool underneath. N subagents attempt the same design or code brief in parallel, each writing to its own worktree or directory. Read-only judges on the `judge` tier each score every candidate against a rubric, without seeing which model wrote which. Up to two judges run, one from each panel provider other than the parent's. The shipped panel spans two providers, so a Claude or Gemini chat gets one judge and a Codex chat gets two. On a single provider, one judge runs in a fresh context. Judges who pick different bases get one more round with each other's reasoning. When no judge can run, the coordinator skips them and picks the base itself. The coordinator reads each candidate end to end, picks a base, grafts in the best ideas from the losers, has the judges check the grafted result, and verifies it.
 
 ```mermaid
 flowchart LR
@@ -77,7 +77,7 @@ Read the Dropped list too. You can override the verdict.
 /council review this branch
 ```
 
-[`/council`](../../skills/council/SKILL.md) seats one strong model from each provider your harness can reach, such as Claude, GPT, and Gemini, and gives each the same request, read-only. Each member returns its findings and a score out of 10. The lead agent checks every finding against the code, fixes what blocks, lists the rest as follow-ups, and asks for a review of the fixes until no member has a blocking finding, for at most three rounds.
+[`/council`](../../skills/council/SKILL.md) seats one strong model from each provider on the config's `council` line, Claude Opus and Gemini 4 Neon as shipped, and gives each the same request, read-only. Each member returns its findings and a score out of 10. The lead agent checks every finding against the code, fixes what blocks, lists the rest as follow-ups, and asks for a review of the fixes until no member has a blocking finding, for at most three rounds.
 
 The two reviews differ. `/interrogate` reports only the bugs a run proves, and fixes nothing. `/council` also covers approach and readability, and it makes the fixes. It needs a harness that can run other providers' models, such as T3 Code or Cursor. Set the seats on the `council` line of the [model config](../../skills/vrub-mode/references/models.md#config).
 
