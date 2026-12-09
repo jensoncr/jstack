@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-themes="light,dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design System · PROJECT</title>
+<!-- Load free fonts in <head>, never inside <template>. Always pair with system fallbacks. -->
+<style>
+  /* Canvas chrome backdrop */
+  :root { --canvas: #e9e9ec; --canvas-ink: #6e6e73; --canvas-dark: #141414; --canvas-ink-dark: #8a8a8a; }
+
+  /* BEGIN TOKENS — transcribed verbatim from design/tokens.css (@theme -> :root).
+     Every visual value in every <template> below must reference var(--...) defined here. */
+  :root {
+    --color-brand: #1f5eff;
+    --color-brand-hover: #1749cc;
+    --color-on-brand: #ffffff;
+    --color-surface: #fafaf9;
+    --color-surface-raised: #ffffff;
+    --color-surface-sunken: #f2f1ee;
+    --color-text: #141413;
+    --color-text-muted: #57534e;
+    --color-text-faint: #78716c;
+    --color-border: #e5e4e0;
+    --color-border-strong: #cfcdc7;
+    --color-success: #15803d;
+    --color-success-bg: #ecfdf3;
+    --color-warning: #b45309;
+    --color-warning-bg: #fffbeb;
+    --color-danger: #b91c1c;
+    --color-danger-bg: #fef2f2;
+    --color-info: #1d4ed8;
+    --color-info-bg: #eff6ff;
+
+    --font-display: ui-sans-serif, system-ui, sans-serif;
+    --font-body: ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, Menlo, monospace;
+
+    --text-display: 48px;
+    --text-display--line-height: 52px;
+    --text-h1: 28px;
+    --text-h1--line-height: 34px;
+    --text-body: 15px;
+    --text-body--line-height: 24px;
+    --text-small: 13px;
+    --text-small--line-height: 18px;
+    --text-caption: 12px;
+    --text-caption--line-height: 16px;
+
+    --spacing-1: 4px;
+    --spacing-2: 8px;
+    --spacing-3: 12px;
+    --spacing-4: 16px;
+    --spacing-6: 24px;
+    --spacing-8: 32px;
+
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 10px;
+    --radius-full: 9999px;
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+    --shadow-md: 0 6px 18px rgb(0 0 0 / 0.08);
+
+    --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --duration-fast: 140ms;
+    --duration-base: 220ms;
+  }
+
+  .dark {
+    --color-brand: #5b8cff;
+    --color-brand-hover: #79a2ff;
+    --color-on-brand: #0b1220;
+    --color-surface: #0e0e10;
+    --color-surface-raised: #17171a;
+    --color-surface-sunken: #09090b;
+    --color-text: #f2f2f0;
+    --color-text-muted: #a1a1aa;
+    --color-text-faint: #71717a;
+    --color-border: #27272a;
+    --color-border-strong: #3f3f46;
+    --color-success: #4ade80;
+    --color-success-bg: #052e16;
+    --color-warning: #fbbf24;
+    --color-warning-bg: #451a03;
+    --color-danger: #f87171;
+    --color-danger-bg: #450a0a;
+    --color-info: #60a5fa;
+    --color-info-bg: #172554;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
+    --shadow-md: 0 8px 24px rgb(0 0 0 / 0.45);
+  }
+  /* END TOKENS */
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+DESIGN SYSTEM · PROJECT
+Source:   design/design.md + design/tokens.css
+Mode:     inspiration | replicate
+-->
+
+<template id="overview" data-name="Overview · character and rules" data-w="640">
+  <!-- TEMPLATE EXAMPLE -->
+  <style>
+    :host { display: block; background: var(--color-surface); color: var(--color-text); font-family: var(--font-body); }
+    .wrap { padding: var(--spacing-6); display: grid; gap: var(--spacing-3); }
+    h1 { margin: 0; font: 600 var(--text-h1)/var(--text-h1--line-height) var(--font-display); letter-spacing: -0.02em; }
+    p { margin: 0; font: 400 var(--text-body)/var(--text-body--line-height) var(--font-body); color: var(--color-text-muted); }
+  </style>
+  <div class="wrap">
+    <h1>Project Design System</h1>
+    <p>Replace every TEMPLATE EXAMPLE piece with the project's canonical tokens, states, Signature, and Application / App-shell slices.</p>
+  </div>
+</template>
+
+<template id="palette" data-name="Palette · semantic tokens and contrast" data-w="680">
+  <!-- TEMPLATE EXAMPLE -->
+  <style>
+    :host { display: block; background: var(--color-surface); color: var(--color-text); font-family: var(--font-body); }
+    .grid { padding: var(--spacing-6); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-3); }
+    .swatch { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface-raised); }
+    .chip { height: var(--spacing-8); }
+    .meta { padding: var(--spacing-2) var(--spacing-3); font: 500 var(--text-caption)/var(--text-caption--line-height) var(--font-mono); color: var(--color-text-muted); }
+  </style>
+  <div class="grid">
+    <div class="swatch"><div class="chip" style="background:var(--color-brand)"></div><div class="meta">--color-brand</div></div>
+    <div class="swatch"><div class="chip" style="background:var(--color-surface)"></div><div class="meta">--color-surface</div></div>
+    <div class="swatch"><div class="chip" style="background:var(--color-surface-raised)"></div><div class="meta">--color-surface-raised</div></div>
+    <div class="swatch"><div class="chip" style="background:var(--color-text)"></div><div class="meta">--color-text</div></div>
+    <div class="swatch"><div class="chip" style="background:var(--color-border)"></div><div class="meta">--color-border</div></div>
+    <div class="swatch"><div class="chip" style="background:var(--color-danger)"></div><div class="meta">--color-danger</div></div>
+  </div>
+</template>
+
+<template id="buttons" data-name="Button · variants and states" data-w="640">
+  <!-- TEMPLATE EXAMPLE -->
+  <style>
+    :host { display: block; background: var(--color-surface); color: var(--color-text); font-family: var(--font-body); }
+    .grid { padding: var(--spacing-6); display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: var(--spacing-3) var(--spacing-4); align-items: center; }
+    .lbl { font: 500 var(--text-caption)/var(--text-caption--line-height) var(--font-mono); color: var(--color-text-faint); }
+    button { font: 500 var(--text-small)/var(--text-small--line-height) var(--font-body); padding: var(--spacing-2) var(--spacing-4); border-radius: var(--radius-md); border: 1px solid transparent; cursor: pointer; transition: background-color var(--duration-fast) var(--ease-out-soft), border-color var(--duration-fast) var(--ease-out-soft); }
+    .primary { background: var(--color-brand); color: var(--color-on-brand); }
+    .primary:hover, .primary.is-hover { background: var(--color-brand-hover); }
+    .secondary { background: var(--color-surface-raised); color: var(--color-text); border-color: var(--color-border); }
+    .secondary:hover, .secondary.is-hover { border-color: var(--color-border-strong); background: var(--color-surface-sunken); }
+    button:focus-visible, button.is-focus { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+  </style>
+  <div class="grid">
+    <span class="lbl">rest</span><span class="lbl">hover</span><span class="lbl">focus</span><span class="lbl">disabled</span>
+    <button class="primary" type="button">Primary</button><button class="primary is-hover" type="button">Primary</button><button class="primary is-focus" type="button">Primary</button><button class="primary" type="button" disabled>Primary</button>
+    <button class="secondary" type="button">Secondary</button><button class="secondary is-hover" type="button">Secondary</button><button class="secondary is-focus" type="button">Secondary</button><button class="secondary" type="button" disabled>Secondary</button>
+  </div>
+</template>
+</body>
+</html>
