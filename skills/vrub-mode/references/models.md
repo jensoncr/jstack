@@ -54,11 +54,13 @@ A `claudeAgent` seat names a family alias (`fable`, `opus`), which runs the newe
 
 The one config every jstack skill reads, on every harness and machine. There is no per-user or per-repository override: change a model by editing this block.
 
+Review runs on Fable, Opus, and Gemini 4 Neon only. The `panel` holds those three seats, and `differs-from-parent` picks judges from the `panel`, so every reviewer, judge, and verifier is one of them. Codex runs `computer use` and nothing else. Do not add a `codex` seat to any other line.
+
 ```
 ## Tiers
 strong: claudeAgent/fable@high
 fast: claudeAgent/opus@medium
-panel: claudeAgent/fable@high, claudeAgent/opus@high, codex/gpt-6.2-sol@high, antigravity/gemini-4-neon@high
+panel: claudeAgent/fable@high, claudeAgent/opus@high, antigravity/gemini-4-neon@high
 judge: differs-from-parent
 
 ## Roles
@@ -74,7 +76,7 @@ interrogate reviewers: panel
 trail reviewer: judge
 recall workers: fast
 computer use: gpt-6.2-sol@high
-council: claudeAgent/opus@high, codex/gpt-6.2-sol@high, antigravity/gemini-4-neon@high
+council: claudeAgent/opus@high, antigravity/gemini-4-neon@high
 ```
 
 ## Resolving a role
