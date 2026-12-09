@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · SOURCE</title>
+<!-- Load fonts in <head>, never inside <template> (@font-face inside shadow roots is ignored). -->
+<!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap"> -->
+<style>
+  /* Canvas backdrop around the pieces (for dark sources, switch --canvas to #141414). */
+  :root { --canvas: #e9e9ec; --canvas-ink: #6e6e73; }
+  /* Role-named taste values (4–12). Every piece uses these so builders can lift them in one go. */
+  :root {
+    --taste-ground: #fafaf9;
+    --taste-ink: #111111;
+    --taste-ink-soft: #57534e;
+    --taste-line: #e7e5e4;
+    --taste-accent: #ff4f00;
+    --taste-sans: system-ui, sans-serif;
+    --taste-radius: 6px;
+    --taste-ease: cubic-bezier(.2, .8, .2, 1);
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · SOURCE
+Source:   URL, file name, or description · captured DATE
+Feels:    one line, in plain words (e.g. "quiet, editorial, nearly no colour, motion you barely notice")
+Rules:    3–6 rules that make it this and not something generic, one line each (<=130 chars), with numbers:
+          - Display type: FAMILY 500 at 64/64, tracking -0.03em, sentence case
+          - Ink #111 on #fafaf9, one accent #ff4f00 used only for the primary action
+          - Text column ~40% of the width, set left; sections 120px apart, 3x the gap inside them
+          - Motion: opacity + 8px rise, 600ms cubic-bezier(.2,.8,.2,1), 60ms stagger
+Swaps:    fonts or assets substituted, and why (e.g. "Sohne -> Inter Tight: Sohne is licensed")
+Avoid:    what would break it (e.g. "gradients, bold weights, centred body text")
+-->
+
+<!-- PIECES: one element each, 200–720 wide (one Signature <= 960, at most one Layout > 720).
+     Replace every TEMPLATE EXAMPLE below. -->
+
+<template id="palette" data-name="Palette · ground, ink and one accent" data-w="640">
+  <!-- TEMPLATE EXAMPLE -->
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 13px/18px var(--taste-sans); }
+    .wrap { padding: 28px; }
+    .strip { display: flex; height: 112px; border-radius: 10px; overflow: hidden; outline: 1px solid var(--taste-line); }
+    .keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 14px 16px; margin-top: 20px; }
+    .keys i { display: block; width: 14px; height: 14px; border-radius: 4px; margin-bottom: 8px; outline: 1px solid var(--taste-line); }
+    .role { color: var(--taste-ink-soft); }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:70;background:#fafaf9"></div><div style="flex:18;background:#111111"></div><div style="flex:8;background:#57534e"></div><div style="flex:4;background:#ff4f00"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#fafaf9"></i>#fafaf9<div class="role">ground · 70%</div></div>
+      <div><i style="background:#111111"></i>#111111<div class="role">ink · headlines, 18%</div></div>
+      <div><i style="background:#57534e"></i>#57534e<div class="role">ink · body, 8%</div></div>
+      <div><i style="background:#ff4f00"></i>#ff4f00<div class="role">accent · primary only</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · one sans, two weights" data-w="560">
+  <!-- TEMPLATE EXAMPLE -->
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .card { padding: 28px; display: grid; grid-template-columns: auto 1fr; gap: 6px 28px; align-items: end; }
+    .aa { font-size: 112px; line-height: .82; letter-spacing: -0.04em; font-weight: 500; }
+    .set { font-size: 14px; line-height: 22px; color: var(--taste-ink-soft); word-break: break-all; }
+    .weights { grid-column: 1 / -1; margin-top: 20px; border-top: 1px solid var(--taste-line); }
+    .weights div { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--taste-line); font-size: 20px; }
+    .weights span { font-size: 12px; font-weight: 400; color: var(--taste-ink-soft); }
+  </style>
+  <div class="card">
+    <div class="aa">Aa</div>
+    <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+    <div class="weights">
+      <div style="font-weight:500">Quiet utility <span>500 · headings, actions</span></div>
+      <div style="font-weight:400">Readable at a glance <span>400 · body, metadata</span></div>
+    </div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · display through caption" data-w="640">
+  <!-- TEMPLATE EXAMPLE -->
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .list { padding: 28px; display: grid; gap: 20px; }
+    .meta { font-size: 11px; color: var(--taste-ink-soft); margin-bottom: 4px; }
+  </style>
+  <div class="list">
+    <div><div class="meta">display · 500 · 56/58 · -0.03em</div><div style="font:500 56px/58px var(--taste-sans);letter-spacing:-0.03em">Measured craft</div></div>
+    <div><div class="meta">heading · 500 · 28/34 · -0.02em</div><div style="font:500 28px/34px var(--taste-sans);letter-spacing:-0.02em">Structure over ornament</div></div>
+    <div><div class="meta">body · 400 · 15/24 · -0.01em</div><div style="font:400 15px/24px var(--taste-sans);letter-spacing:-0.01em">Every line sits on the rhythm without crowding the margin.</div></div>
+  </div>
+</template>
+
+<template id="signature" data-name="Signature · the moment people remember" data-w="880">
+  <!-- TEMPLATE EXAMPLE -->
+  <style>
+    :host { display: block; background: #0b0b0c; color: #f5f5f7; font-family: var(--taste-sans); text-align: center; overflow: hidden; }
+    h2 { margin: 0; padding: 56px 32px 0; font-size: 56px; line-height: 1; letter-spacing: -0.03em; font-weight: 500; }
+    .object { width: 260px; height: 260px; margin: 40px auto -56px; border-radius: 50%;
+      background: radial-gradient(60% 60% at 35% 30%, #fff 0%, #ffb08a 18%, #ff4f00 48%, #7a1d00 100%);
+      box-shadow: 0 36px 100px rgb(255 79 0 / .32), inset -18px -28px 54px rgb(0 0 0 / .35); }
+  </style>
+  <h2>Built for focus.</h2>
+  <div class="object" role="img" aria-label="Lit orange sphere"></div>
+</template>
+
+<template id="primary-button" data-name="Button · primary and secondary states" data-w="560">
+  <!-- TEMPLATE EXAMPLE -->
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); }
+    .grid { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 16px 20px; padding: 28px; align-items: center; }
+    .label { font-size: 12px; color: var(--taste-ink-soft); }
+    button { font: 500 14px/1 var(--taste-sans); border: 0; border-radius: var(--taste-radius); padding: 11px 16px; cursor: pointer;
+      transition: transform 160ms var(--taste-ease), background-color 160ms; }
+    .primary { color: #fff; background: var(--taste-ink); } .primary:hover, .primary.is-hover { background: #2a2a2a; }
+    .secondary { color: var(--taste-ink); background: transparent; box-shadow: inset 0 0 0 1px var(--taste-line); }
+    .secondary:hover, .secondary.is-hover { background: rgb(0 0 0 / .04); }
+    button:active, button.is-press { transform: scale(.97); }
+    button:focus-visible, button.is-focus { outline: 2px solid var(--taste-ink); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+  </style>
+  <div class="grid">
+    <span class="label">rest</span><span class="label">hover</span><span class="label">press</span><span class="label">focus</span>
+    <button class="primary" type="button">Continue</button><button class="primary is-hover" type="button">Continue</button><button class="primary is-press" type="button">Continue</button><button class="primary is-focus" type="button">Continue</button>
+    <button class="secondary" type="button">Cancel</button><button class="secondary is-hover" type="button">Cancel</button><button class="secondary is-press" type="button">Cancel</button><button class="secondary is-focus" type="button">Cancel</button>
+  </div>
+</template>
+
+<template id="application" data-name="Application · settings card (out-of-sample)" data-w="480">
+  <!-- TEMPLATE EXAMPLE -->
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .card { padding: 28px; display: grid; gap: 16px; }
+    h3 { margin: 0; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
+    p { margin: 0; font-size: 14px; line-height: 20px; color: var(--taste-ink-soft); }
+    button { justify-self: start; font: 500 14px/1 var(--taste-sans); color: #fff; background: var(--taste-accent); border: 0; border-radius: var(--taste-radius); padding: 10px 16px; cursor: pointer; }
+    button:focus-visible { outline: 2px solid var(--taste-ink); outline-offset: 2px; }
+  </style>
+  <div class="card">
+    <h3>Digest frequency</h3>
+    <p>Send one summary every Monday morning instead of instant notifications.</p>
+    <button type="button">Save preference</button>
+  </div>
+</template>
+</body>
+</html>

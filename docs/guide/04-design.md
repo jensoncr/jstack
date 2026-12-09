@@ -135,7 +135,7 @@ When there is no design to settle yet, because the product or feature doesn't ex
 /product a booking tool for dog groomers
 ```
 
-[`/product`](../../skills/product/SKILL.md) settles the visual system first, with [`/design-system`](../../skills/design-system/SKILL.md) when the project has none. Then it interviews you in depth, researches as it goes, drafts a spec, and has independent validators check it. It ends with a validated spec and a multi-phase plan, and builds only on your go. It runs only when you type it. Run `/design-system` alone when all you want is design tokens from reference sites or screenshots.
+[`/product`](../../skills/product/SKILL.md) settles the visual system first, with [`/design-system`](../../skills/design-system/SKILL.md) when the project has none. Then it interviews you in depth, researches as it goes, drafts a spec, and has independent validators check it. It ends with a validated spec and a multi-phase plan, and builds only on your go. It runs only when you type it. Run `/design-system` alone to extract visual taste from any reference (including authenticated apps, public URLs, screenshots, or videos) onto an interactive pan-and-zoom canvas (`taste/<slug>/`), or to promote approved taste into a canonical token system (`design/design.md`, `tokens.css`, and a Light/Dark canvas `showcase.html`).
 
 ## How much design work does a task deserve?
 

@@ -151,7 +151,7 @@ for (const file of [...docs, ...markdown]) {
 // Asking skills carry identical paragraphs, so each shows the picker without vrub-mode loaded. Every copy of a
 // paragraph must match the reference skill's copy.
 const SHARED = [
-  { marker: "**Ask with the question tool.**", reference: "grill-me", skills: ["grill-me", "product", "automate-me", "vrub-help", "interrogate", "setup-jstack", "create-verification-skill", "create-formal-verification-skill", "vrub-mode"] },
+  { marker: "**Ask with the question tool.**", reference: "grill-me", skills: ["grill-me", "product", "design-system", "automate-me", "vrub-help", "interrogate", "setup-jstack", "create-verification-skill", "create-formal-verification-skill", "vrub-mode"] },
   { marker: "**Ask rarely.**", reference: "interrogate", skills: ["interrogate", "create-verification-skill", "create-formal-verification-skill"] },
 ];
 for (const { marker, reference, skills: required } of SHARED) {
